@@ -13,21 +13,21 @@
 
 ## en Producción
 * **Aplicación Web React (Vercel)** 
-* **API REST Node/express (Render):** Contenedor Docker Linux multi-stage con SSL/TLS continuo.
-* **Base de Datos & Auth:** PostgreSQL 17 administrado en Supabase.
+* **API REST Node/express (Render):** Contenedor Docker Linux multi-stage.
+* **Base de Datos & Auth:** PostgreSQL administrado en Supabase.
 
 ---
 
 ## Contexto Operativo
 
-Antes de la implementación del sistema, el negocio operaba bajo registros manuscritos en libretas de papel, lo que generaba inconsistencias:
+Antes de la implementación del sistema, el negocio operaba bajo registros en cuadernos lo que generaba inconsistencias:
 
 | Proceso en Papel | Reto Operativo Identificado | Solución Implementada en el Sistema |
 | :--- | :--- | :--- |
-| **Lentitud en Mostrador** | 12 a 15 minutos redactando notas a mano para pedidos grandes. | Formulario web reactivo que reduce el tiempo a **menos de 2 minutos**. |
+| **Lentitud en Mostrador** | 15 minutos redactando notas a mano para pedidos grandes. | Formulario web reactivo que reduce el tiempo a **menos de 2 minutos**. |
 | **Pérdida de Trazabilidad** | Herramientas en obra sin responsable, fechas ni dirección clara. | Captura obligatoria de **dirección de obra, fechas, albañil y propietario**. |
-| **Riesgo en Sumatorias Manuales** | Multiplicaciones y sumas manuales con calculadora en cada renglón. | **100% de exactitud matemática:** Cálculo automático de subtotales y totales. |
-| **Vulnerabilidad de Datos** | Cuadernos abiertos sobre el mostrador al alcance de cualquier visitante. | **Seguridad RBAC:** Control de acceso por roles con JWT y cookies *HttpOnly*. |
+| **Riesgo en Sumatorias Manuales** | Multiplicaciones y sumas manuales con calculadora en cada detalle. | **100% de exactitud matemática:** Cálculo automático de subtotales y totales. |
+| **Vulnerabilidad de Datos** | Cuadernos abiertos al alcance de cualquiera. | **Seguridad RBAC:** Control de acceso por roles con JWT y cookies *HttpOnly*. |
 
 ---
 
@@ -59,7 +59,7 @@ Núcleo del alquiler: asignación obligatoria de obra, fechas de inicio y devolu
 * **Empleados:** Registro del personal y ciclo de vida laboral; base estructural para la asignación de cuentas de usuario.
 * **Planillas:** Componente administrativo para la gestión y control de las semanas de pago del personal del negocio.
 * **Usuarios y Roles (RBAC):** Gobernanza de seguridad interna, definiendo qué pantallas y acciones específicas (ver, crear, editar) tiene autorizadas cada trabajador.
-* **Pedidos de Venta y Reportería:** Procesamiento de ventas directas de insumos que no son de alquiler y generación de reportes consolidados para la supervisión de la gerencia.
+* **Pedidos de Venta y Reportería:** Procesamiento de ventas directas de insumos que no son de alquiler y generación de reportes consolidados para la gerencia.
 
 ---
 
@@ -116,15 +116,15 @@ graph TD
 
 * **Inversión de Control (IoC):** Inyección de dependencias con `awilix` con ciclo de vida *scoped* por petición HTTP. La lógica de negocio no conoce la implementación física de la base de datos, interactuando únicamente a través de contratos (`ReaderDataBase` y `WriteDatabase`).
 * **Validación de Esquemas con Zod:** Toda entrada de datos en peticiones `POST`, `PATCH` o parámetros de consulta es validada y sanitizada mediante esquemas tipados de Zod, evitando ataques de asignación masiva e inconsistencias estructurales.
-* **Seguridad Defensiva y RBAC Granular:**
+* **Seguridad y RBAC:**
   * Almacenamiento de tokens JWT en cookies con atributos `HttpOnly; Secure; SameSite`, neutralizando vectores de ataque XSS y CSRF.
   * Matriz relacional de permisos por módulo y acción (ver, crear, editar, eliminar) en `tblAccionesRol`.
   * Segregación de funciones: el rol de mostrador (*Admin Pedidos*) opera exclusivamente clientes, catálogo y órdenes de alquiler, protegiendo los datos administrativos para acceso único del *Administrador*.
-* **Frontend Reactivo y Capacidades PWA:**
-  * Construido con **React 19**, **TypeScript** estricto (cero uso de `any`) y **Vite 7**.
-  * Sincronización asíncrona de servidor con **TanStack Query (v5)** y caché inteligente.
-  * Interfaz responsiva y accesible desarrollada con **Tailwind CSS 4** y primitivas de **Radix UI**.
-  * Soporte PWA instalable como aplicación de escritorio nativa en los equipos del mostrador.
+* **Frontend y PWA:**
+  * Construido con **React**, **TypeScript** estricto (cero uso de `any`) y **Vite**.
+  * Sincronización asíncrona de servidor con **TanStack Query** y caché.
+  * Interfaz responsiva y accesible desarrollada con **Tailwind CSS** y primitivas de **Radix UI**.
+  * Soporte PWA instalable como aplicación de escritorio nativa en los equipos.
 * **Cultura DevOps y CI/CD:**
   * Flujos automatizados en **GitHub Actions** que ejecutan chequeo de tipos estáticos (`npm run type-check`), validación de compilación y pruebas de arranque en seco (`npm run test:runtime`).
   * Despliegue automatizado sin caídas del servicio (*Zero-Downtime*) hacia Render y Vercel.
