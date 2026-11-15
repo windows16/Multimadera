@@ -71,7 +71,7 @@ El sistema implementa una arquitectura distribuida multicapa (*N-Tier*), desacop
 graph TD
     User([Navegador Intranet / PWA de Mostrador])
     
-    subgraph Frontend_Intranet [Frontend - multimaderaWeb]
+    subgraph Frontend_Intranet [Frontend - Web Multimadera]
         Vercel[Vercel Edge Network]
         AuthGuard[ProtectedLayout & Auth Guards]
         ReactApp[React 19 SPA + TypeScript + Vite 7]
@@ -80,7 +80,7 @@ graph TD
         AxiosClient[Axios Client - withCredentials: true]
     end
 
-    subgraph Backend_API [Backend - apiMultimadera]
+    subgraph Backend_API [Backend - API Multimadera]
         RenderCont[Render Linux Docker Container]
         ExpressApp[Express 5 Server en Node.js 24]
         AuthMiddleware[auth.middleware.ts - Verificación JWT]
