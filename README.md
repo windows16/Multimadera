@@ -68,7 +68,7 @@ Núcleo del alquiler: asignación obligatoria de obra, fechas de inicio y devolu
 El sistema implementa una arquitectura distribuida multicapa (*N-Tier*), desacoplada y orientada a la mantenibilidad:
 
 ```mermaid
-graph TD
+graph LR
     User([Navegador Intranet / PWA de Mostrador])
     
     subgraph Frontend_Intranet [Frontend - Web Multimadera]
