@@ -7,13 +7,13 @@
 [![Database](https://img.shields.io/badge/Database-PostgreSQL%2017%20%7C%20Supabase-3ECF8E?style=for-the-badge&logo=supabase)](https://supabase.com)
 [![DevOps](https://img.shields.io/badge/DevOps-Docker%20%7C%20GitHub%20Actions%20CI%2FCD-2496ED?style=for-the-badge&logo=docker)](https://docker.com)
 
-> **Intranet de Gestión Operativa y Administrativa (ERP Interno)** desarrollada a la medida para un alquiler de herramientas para construccion (Escuintla, Guatemala). La plataforma centraliza el flujo de mostrador para el alquiler de herramientas auxiliares de construcción, sustituyendo los registros manuales en cuadernos por un entorno web seguro con **Control de Acceso Basado en Roles (RBAC)**, reduciendo en más del **80% el tiempo de despacho**, garantizando **trazabilidad del 100% de herramientas en obras activas** y asegurando **cero errores de cálculo en subtotales y totales**.
+> **Intranet de Gestión Operativa y Administrativa (ERP Interno)** desarrollada a la medida para un alquiler de herramientas para construccion. La plataforma centraliza el flujo del registro de pedidos para el alquiler de herramientas auxiliares de construcción, sustituyendo los registros manuales en cuadernos por un entorno web seguro con **Control de Acceso Basado en Roles (RBAC)**, reduciendo en más del **80% el tiempo de despacho**, garantizando **trazabilidad del 100% de herramientas en obras activas** y asegurando **cero errores de cálculo en subtotales y totales**.
 
 ---
 
 ## en Producción
-* **Aplicación Web React (Vercel)** 
-* **API REST Node/express (Render):** Contenedor Docker Linux multi-stage.
+* **App Web React (Vercel)** 
+* **API REST Node/express (Render):** Contenedor Docker para despliegue y pruebas locales.
 * **Base de Datos & Auth:** PostgreSQL administrado en Supabase.
 
 ---
@@ -24,7 +24,7 @@ Antes de la implementación del sistema, el negocio operaba bajo registros en cu
 
 | Proceso en Papel | Reto Operativo Identificado | Solución Implementada en el Sistema |
 | :--- | :--- | :--- |
-| **Lentitud en Mostrador** | 15 minutos redactando notas a mano para pedidos grandes. | Formulario web reactivo que reduce el tiempo a **menos de 2 minutos**. |
+| **Pedidos en Cuadernos** | 15 minutos redactando pedidos grandes. | Formulario web reactivo que reduce el tiempo a **menos de 2 minutos**. |
 | **Pérdida de Trazabilidad** | Herramientas en obra sin responsable, fechas ni dirección clara. | Captura obligatoria de **dirección de obra, fechas, albañil y propietario**. |
 | **Riesgo en Sumatorias Manuales** | Multiplicaciones y sumas manuales con calculadora en cada detalle. | **100% de exactitud matemática:** Cálculo automático de subtotales y totales. |
 | **Vulnerabilidad de Datos** | Cuadernos abiertos al alcance de cualquiera. | **Seguridad RBAC:** Control de acceso por roles con JWT y cookies *HttpOnly*. |
@@ -63,7 +63,7 @@ Núcleo del alquiler: asignación obligatoria de obra, fechas de inicio y devolu
 
 ---
 
-## 🏛️ Arquitectura del Software
+## Arquitectura del Software
 
 El sistema implementa una arquitectura distribuida multicapa (*N-Tier*), desacoplada y orientada a la mantenibilidad:
 
@@ -114,19 +114,18 @@ graph LR
 
 ## Decisiones de Ingeniería y Buenas Prácticas
 
-* **Inversión de Control (IoC):** Inyección de dependencias con `awilix` con ciclo de vida *scoped* por petición HTTP. La lógica de negocio no conoce la implementación física de la base de datos, interactuando únicamente a través de contratos (`ReaderDataBase` y `WriteDatabase`).
+* **Inversión de Control (IoC):** Inyección de dependencias con `awilix` con ciclo de vida *scoped* por petición HTTP. La lógica de negocio no conoce la implementación de la base de datos, interactuando únicamente a través de contratos (`ReaderDataBase` y `WriteDatabase`).
 * **Validación de Esquemas con Zod:** Toda entrada de datos en peticiones `POST`, `PATCH` o parámetros de consulta es validada y sanitizada mediante esquemas tipados de Zod, evitando ataques de asignación masiva e inconsistencias estructurales.
 * **Seguridad y RBAC:**
   * Almacenamiento de tokens JWT en cookies con atributos `HttpOnly; Secure; SameSite`, neutralizando vectores de ataque XSS y CSRF.
   * Matriz relacional de permisos por módulo y acción (ver, crear, editar, eliminar) en `tblAccionesRol`.
-  * Segregación de funciones: el rol de mostrador (*Admin Pedidos*) opera exclusivamente clientes, catálogo y órdenes de alquiler, protegiendo los datos administrativos para acceso único del *Administrador*.
+  * Segregación de funciones: el rol de mostrador (*Admin Pedidos*) opera exclusivamente clientes, catálogo y órdenes de alquiler, protegiendo los datos administrativos para acceso único del *Admin*.
 * **Frontend y PWA:**
   * Construido con **React**, **TypeScript** estricto (cero uso de `any`) y **Vite**.
-  * Sincronización asíncrona de servidor con **TanStack Query** y caché.
   * Interfaz responsiva y accesible desarrollada con **Tailwind CSS** y primitivas de **Radix UI**.
   * Soporte PWA instalable como aplicación de escritorio nativa en los equipos.
 * **Cultura DevOps y CI/CD:**
-  * Flujos automatizados en **GitHub Actions** que ejecutan chequeo de tipos estáticos (`npm run type-check`), validación de compilación y pruebas de arranque en seco (`npm run test:runtime`).
+  * Flujos automatizados en **GitHub Actions** que ejecutan chequeo de tipos (`npm run type-check`), validación de compilación y pruebas de arranque en seco (`npm run test:runtime`).
   * Despliegue automatizado sin caídas del servicio (*Zero-Downtime*) hacia Render y Vercel.
   * Imagen Linux optimizada mediante construcción multi-etapa (**Docker multi-stage build**).
   * Rutina programada de respaldos diarios (DRP) vía Cron (`pg_dump` cifrado).
