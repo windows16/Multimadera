@@ -33,14 +33,14 @@ Antes de la implementación del sistema, el negocio operaba bajo registros en cu
 
 ## Módulos Principales del Sistema
 
-### 1. Módulo de Clientes (Padrón Indexado)
+### 1. Módulo de Clientes 
 Cuenta con buscador reactivo por nombre o teléfono en menos de 5 segundos y botones de contacto directo para llamadas y WhatsApp.
 
 ![Módulo de Clientes](img/presentacion-clientes-pantalla-completa.png)
 
 ---
 
-### 2. Módulo de Materiales (Catálogo Técnico)
+### 2. Módulo de Materiales (Catálogo)
 Estandariza las especificaciones técnicas de las herramientas auxiliares de madera y metal: tablas, tendales de varias medidas, duelas, parales y triquez metálicos, inventario con stock y movimientos de stock.
 
 ![Módulo de Materiales](img/presentacion-materiales-pantalla-completa.png)
@@ -56,9 +56,9 @@ Núcleo del alquiler: asignación obligatoria de obra, fechas de inicio y devolu
 ---
 
 ### 4. ⚙️ Módulos de Soporte Administrativo
-* **Empleados:** Registro del personal y ciclo de vida laboral; base estructural para la asignación de cuentas de usuario.
+* **Empleados:** Registro del personal y historial laboral; base para la asignación de cuentas de usuario.
 * **Planillas:** Componente administrativo para la gestión y control de las semanas de pago del personal del negocio.
-* **Usuarios y Roles (RBAC):** Gobernanza de seguridad interna, definiendo qué pantallas y acciones específicas (ver, crear, editar) tiene autorizadas cada trabajador.
+* **Usuarios y Roles (RBAC):** seguridad interna, definiendo qué pantallas y acciones específicas (ver, crear, editar) tiene autorizadas cada usuario.
 * **Pedidos de Venta y Reportería:** Procesamiento de ventas directas de insumos que no son de alquiler y generación de reportes consolidados para la gerencia.
 
 ---
